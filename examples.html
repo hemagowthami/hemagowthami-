@@ -1,0 +1,261 @@
+1.
+export default function App(){
+  return(
+    <div style={{padding:20}}>
+      <h1>Hello React!</h1>
+      <p>Setup successful</p>
+      </div>
+    );
+}
+
+2. index.js
+import React from "react";
+import { createRoot } from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
+import App from"./App";
+createRoot(document.getElementById("root")).render(
+  <BrowserRouter><App/></BrowserRouter>
+);
+App.js
+import React from "react";
+import { Routes, Route, Link } from "react-router-dom";
+const Home = () =><main><h1>Home</h1> <p> Welcome to my react-app</p></main>;
+const About = () =><main><h1>About</h1> <p> This is the about page</p></main>;
+const Contact = () =><main><h1>Contact</h1> <p> Email:myemail@mydomain.com</p></main>;
+export default function App(){
+  return(
+    <div style={{padding:20,fontFamily:"Arial,Helvetica,sans-serif"}}>
+      <nav style={{bottomMargin:12}}>
+      <Link to="/">Home</Link>{" | "}
+      <Link to="/about">About</Link>{" | "}
+      <Link to="/contact">Contact</Link>
+      </nav>
+      <Routes>
+        <Route path="/" element={<Home/>}/>
+        <Route path="/about" element={<About/>}/>
+        <Route path="/contact" element={<Contact/>}/>
+      </Routes>
+      </div>
+
+  );
+}
+
+
+3.RegistrationForm.js
+import React,{ useState } from "react";
+export default function RegistrationForm(){
+    const[form,setForm]=useState({name:"",email:""});
+    function handleChange(e){
+        const{name,value}=e.target;
+        setForm({...form,[name]:value});
+    }
+    function handleSubmit(e){
+        e.preventDefault();
+        alert(`Name:${form.name}\n Email:${form.email}`);
+    }
+    return(
+        <div style={{padding:20}}>
+            <h2>Registration Form</h2>
+            <form onSubmit={handleSubmit}>
+                <label>
+                    Name:{""}
+                    <input type="text"
+                    name="name"
+                    value={form.name}
+                    onChange={handleChange}
+                    placeholder="Enter your name" required/>
+                </label>
+                <br/><br/>
+                <label>
+                    Email:{""}
+                    <input type="email"
+                    name="email"
+                    value={form.email}
+                    onChange={handleChange}
+                    placeholder="Enter your email" required/>
+                </label>
+                <br/><br/>
+                <button type="submit">submit</button>
+                </form>
+        </div>
+    );
+
+}
+
+App.js
+import React from "react";
+import RegistrationForm from "./components/RegistrationForm";
+export default function App(){
+  return(
+    <div>
+      <h2>RegistrationForm</h2>
+      <RegistrationForm/>
+    </div>
+  );
+}
+
+4.counterSlice.js
+import { createSlice } from "@reduxjs/toolkit";
+
+const counterSlice = createSlice({
+  name: "counter",
+  initialState: { value: 0 },
+  reducers: {
+    increment: (state) => { state.value += 1; },
+    decrement: (state) => { state.value -= 1; },
+    reset: (state) => { state.value = 0; }
+  }
+});
+
+export const { increment, decrement, reset } = counterSlice.actions;
+export default counterSlice.reducer;
+store.js 
+import { configureStore } from "@reduxjs/toolkit";
+import counterReducer from "./counterSlice";
+
+export const store = configureStore({
+  reducer: {
+    counter: counterReducer
+  }
+});
+Index.js 
+import ReactDOM from "react-dom/client";
+import { Provider } from "react-redux";
+import { store } from "./store/store";
+import App from "./App";
+
+ReactDOM.createRoot(document.getElementById("root")).render(
+  <Provider store={store}><App /></Provider>
+);
+Counter.js
+import React from "react";
+import { useSelector, useDispatch } from "react-redux";
+import { increment, decrement, reset } from "../store/counterSlice";
+
+export default function Counter() {
+  const value = useSelector((state) => state.counter.value);
+  const dispatch = useDispatch();
+
+  return (
+    <div style={{ padding: 20 }}>
+      <h2>Redux Counter Example</h2>
+      <h3>Counter Value: {value}</h3>
+      <button onClick={() => dispatch(increment())}>+1</button>{" "}
+      <button onClick={() => dispatch(decrement())}>-1</button>{" "}
+      <button onClick={() => dispatch(reset())}>Reset</button>
+    </div>
+  );
+}
+App.js
+import React from "react";
+import Counter from "./components/Counter";
+
+export default function App() {
+  return (
+    <div>
+      <h1>React + Redux Counter Application</h1>
+      <Counter />
+    </div>
+  );
+}
+
+5.App.js
+import { useEffect, useState } from "react";
+import axios from "axios";
+
+export default function App() {
+  const [posts, setPosts] = useState([]);
+  useEffect(() => {
+    axios("https://jsonplaceholder.typicode.com/posts?_limit=5")
+      .then(r => setPosts(r.data));
+  }, []);
+  return (
+    <div style={{ padding: 20 }}>
+      <h1>React Axios Data Fetch Example</h1>
+      <h3>Posts</h3>
+      <ul>{posts.map(p => <li key={p.id}><b>{p.title}</b></li>)}</ul>
+    </div>
+  );
+}
+
+4(a)
+// File: StudentDemo.java
+
+class Student {
+    String name;
+    int age;
+
+    // Method to set student details
+    void setDetails(String n, int a) {
+        name = n;
+        age = a;
+    }
+
+    // Method to display student details
+    void displayDetails() {
+        System.out.println("Name: " + name + ", Age: " + age);
+    }
+}
+
+public class StudentDemo {
+    public static void main(String[] args) {
+        // Create objects of Student class
+        Student s1 = new Student();
+        Student s2 = new Student();
+
+        // Set and display details
+        s1.setDetails("Praneel", 22);
+        s2.setDetails("Uday", 23);
+
+        s1.displayDetails();
+        s2.displayDetails();
+    }
+}
+5(a)
+CREATE TABLE department (
+  department_id INT AUTO_INCREMENT PRIMARY KEY,
+  department_name VARCHAR(100),
+  department_head VARCHAR(100)
+);
+CREATE TABLE student (
+  student_id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100),
+  dob DATE,
+  department_id INT,
+  email VARCHAR(100),
+  FOREIGN KEY (department_id) REFERENCES department(department_id)
+);
+CREATE TABLE course (
+  course_id INT AUTO_INCREMENT PRIMARY KEY,
+  course_name VARCHAR(100),
+  credits INT,
+  department_id INT,
+  FOREIGN KEY (department_id) REFERENCES department(department_id)
+);
+CREATE TABLE enrollment (
+  enroll_id INT AUTO_INCREMENT PRIMARY KEY,
+  student_id INT,
+  course_id INT,
+  enrollment_date DATE,
+  grade VARCHAR(5),
+  FOREIGN KEY (student_id) REFERENCES student(student_id),
+  FOREIGN KEY (course_id) REFERENCES course(course_id)
+);
+5(b)
+INSERT INTO department (department_name, department_head) VALUES ('CSE', 'Dr. Rao');
+INSERT INTO student (name, dob, department_id, email) VALUES ('Praneel', '1982-01-14', 1, 'praneel@example.com');
+SELECT * FROM student;
+UPDATE student SET email='updated@example.com' WHERE student_id=1;
+DELETE FROM student WHERE student_id=1;
+5(c)
+
+spring.datasource.url=jdbc:mysql://localhost:3306/college
+spring.datasource.username=root
+spring.datasource.password=yourpassword
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+5(e)
+
+web: java -jar target/SpringApp-0.0.1-SNAPSHOT.jar
+git add .
+git commit -m "deploy"
+git push heroku main
